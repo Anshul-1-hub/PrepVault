@@ -7,6 +7,7 @@ import ExperiencesPage from './pages/ExperiencesPage'
 import IndividualExperiencePage from './pages/IndividualExperiencePage'
 import QuestionPage from './pages/QuestionPage'
 import ResourcesPage from './pages/ResourcesPage'
+import DrivesPage from './pages/DrivesPage'
 
 function App() {
 
@@ -22,7 +23,7 @@ function App() {
           <Route path="/experiences/:blogId" element={<IndividualExperiencePage />} />
           <Route path='/questions' element={<QuestionPage />} />
           <Route path='/resources' element={<ResourcesPage />} />
-          <Route path='/drives' element={<div>Drives</div>}/>
+          <Route path='/drives' element={<DrivesPage />}/>
           <Route path='/drives/:driveId' element={<div>Individual Drive</div>} />
         </Routes>
       </BrowserRouter>
