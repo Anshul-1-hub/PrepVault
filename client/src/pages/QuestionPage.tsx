@@ -48,7 +48,8 @@ export default function QuestionPage(){
                         <p>{q.topic} - {q.difficulty}</p>
                         <p>-{q.user.name}</p>
                     </div>
-                ))
+                )
+            )
             )}
         </>
     )

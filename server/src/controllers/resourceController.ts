@@ -24,6 +24,8 @@ export const createResource = async(req: Request, res: Response, next: NextFunct
             }
         })
 
+        await redis.del("resources")
+
         res.status(201).json(makeresource)
     }
 
