@@ -13,6 +13,15 @@ type Application = {
     }
 }
 
+type Experience = {
+    blogId: string,
+    company: string,
+    role: string,
+    status: string,
+    content: string,
+    createdAt: string
+}
+
 export default function DashboardPage(){
     const navigate = useNavigate()
     const {data: session, isPending} = authClient.useSession()
@@ -21,6 +30,14 @@ export default function DashboardPage(){
         queryKey: ["applications"],
         queryFn: async() => {
             const res = await instance.get("/api/applications/all")
+            return res.data
+        }
+    })
+
+    const {data: exps, isLoading: l2, isError: ie2, error: e} = useQuery({
+        queryKey: ["myExperiences"],
+        queryFn: async() => {
+            const res = await instance.get("/api/experiences/my")
             return res.data
         }
     })
@@ -34,12 +51,16 @@ export default function DashboardPage(){
         return
     }
 
-    if(isLoading){
+    if(isLoading || l2){
         return <div>Loading...</div>
     }
 
     if(isError){
         return <p>{error.message}</p>
+    }
+
+    if(ie2){
+        return <p>{e.message}</p>
     }
 
     return(
@@ -60,6 +81,24 @@ export default function DashboardPage(){
                 ))
             )
             }
+
+            {session.user.role === "SENIOR" && (
+                <>
+                <br />
+                {exps.length === 0 ? (
+                    <p>You haven't created any blogs yet!</p>
+                ) : (
+                    exps.map((exp: Experience) => (
+                        <div key={exp.blogId} onClick={() => navigate(`/experiences/${exp.blogId}`)} style={{cursor: "pointer"}}>
+                            <p>{exp.company} - {exp.role}</p>
+                            <p>{exp.status}</p>
+                            <p>{exp.content}</p>
+                            <p>-{new Date(exp.createdAt).toLocaleDateString()}</p>
+                        </div>
+                    ))
+                )}
+                </>
+            )}
         </>
     )
 }
