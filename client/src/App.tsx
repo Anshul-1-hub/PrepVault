@@ -9,12 +9,14 @@ import QuestionPage from './pages/QuestionPage'
 import ResourcesPage from './pages/ResourcesPage'
 import DrivesPage from './pages/DrivesPage'
 import IndividualDrivePage from './pages/IndividualDrivePage'
+import Navbar from './components/Navbar'
 
 function App() {
 
   return (
     <>
       <BrowserRouter>
+        <Navbar />
         <Routes>
           <Route path="/" element={<div>Landing</div>}/>
           <Route path="/login" element={<LoginPage />} />
