@@ -1,6 +1,7 @@
 import {prisma} from "../lib/prisma.js";
 import { Request, Response, NextFunction } from "express";
 import { createExperienceSchema } from "../validators/experience.js";
+import { triggerAsyncId } from "node:async_hooks";
 
 export const createExperience = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try{
@@ -52,6 +53,30 @@ export const getExperiences = async (req: Request, res: Response, next: NextFunc
         res.json(result)
     }
 
+    catch(error){
+        next(error)
+    }
+}
+
+export const getMyExperiences = async(req: Request, res: Response, next: NextFunction):Promise<void> => {
+    try{
+        const result = await prisma.experience.findMany({
+            where: {
+                userId: req.user?.id
+            },
+
+            select: {
+                blogId: true,
+                company: true,
+                role: true,
+                status: true,
+                content: true,
+                createdAt: true
+            }
+        })
+
+        res.json(result)
+    }
     catch(error){
         next(error)
     }
