@@ -9,6 +9,7 @@ import QuestionPage from './pages/QuestionPage'
 import ResourcesPage from './pages/ResourcesPage'
 import DrivesPage from './pages/DrivesPage'
 import IndividualDrivePage from './pages/IndividualDrivePage'
+import NotFoundPage from './pages/NotFoundPage'
 import Navbar from './components/Navbar'
 
 function App() {
@@ -28,6 +29,7 @@ function App() {
           <Route path='/resources' element={<ResourcesPage />} />
           <Route path='/drives' element={<DrivesPage />}/>
           <Route path='/drives/:driveId' element={<IndividualDrivePage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </BrowserRouter>
     </>

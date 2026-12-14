@@ -21,13 +21,15 @@ export default function Navbar(){
     if(pn === "" || pn === "/login" || pn === "/signup") return null
 
     return(
-        <nav>
-            <Link to="/dashboard">Dashboard</Link>
-            <Link to="/experiences">Experiences</Link>
-            <Link to="/questions">Questions</Link>
-            <Link to="/resources">Resources</Link>
-            <Link to="/drives">Drives</Link>
-            <button onClick={handleSignout}>Sign Out</button>
+        <nav className="bg-navy p-6 flex items-center justify-between text-cream">
+            <div className="flex gap-*">
+                <Link to="/dashboard">Dashboard</Link>
+                <Link to="/experiences">Experiences</Link>
+                <Link to="/questions">Questions</Link>
+                <Link to="/resources">Resources</Link>
+                <Link to="/drives">Drives</Link>
+            </div>
+            <button onClick={handleSignout} className="cursor-pointer">Sign Out</button>
         </nav>
     )
 }
