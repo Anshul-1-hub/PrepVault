@@ -2,7 +2,9 @@
 
 @theme{
     --color-cream: #F0EFE0;
-    --color-sky: #83D7EA;
     --color-blue: #4688BD;
     --color-navy: #304B8E;
+    --color-hovercream: #ebe9d7;
+    --color-danger: #B42318;
+    --color-success: #1A7F4B;   
 }

@@ -1,6 +1,7 @@
 import { useNavigate, Link, useLocation } from "react-router-dom";
 import { authClient } from "../lib/auth";
 import { useQueryClient } from "@tanstack/react-query";
+// import PrepVaultLogo from "../assets/PrepVaultLogo";
 
 function removeTrailingSlash(str: string): string{
     return str.replace(/\/+$/, '')
@@ -21,15 +22,16 @@ export default function Navbar(){
     if(pn === "" || pn === "/login" || pn === "/signup") return null
 
     return(
-        <nav className="bg-navy p-6 flex items-center justify-between text-cream">
-            <div className="flex gap-*">
-                <Link to="/dashboard">Dashboard</Link>
-                <Link to="/experiences">Experiences</Link>
-                <Link to="/questions">Questions</Link>
-                <Link to="/resources">Resources</Link>
-                <Link to="/drives">Drives</Link>
+        <nav className="bg-navy p-6 flex items-center justify-between text-cream font-bold">
+            <span onClick={() => navigate("/")} className="cursor-pointer hover:text-white">PrepVault</span>
+            <div className="flex gap-12">
+                <Link to="/dashboard" className="hover:text-white">Dashboard</Link>
+                <Link to="/experiences" className="hover:text-white">Experiences</Link>
+                <Link to="/questions" className="hover:text-white">Questions</Link>
+                <Link to="/resources" className="hover:text-white">Resources</Link>
+                <Link to="/drives" className="hover:text-white">Drives</Link>
             </div>
-            <button onClick={handleSignout} className="cursor-pointer">Sign Out</button>
+            <button onClick={handleSignout} className="cursor-pointer hover:text-white">Sign Out</button>
         </nav>
     )
 }
