@@ -80,9 +80,9 @@ export default function DashboardPage(){
             ) : (
                 <div className="flex flex-col gap-6">
                     {apps.map((a: Application) => (
-                        <Card key={a.applicationId}>
-                            <p>{a.drive.company} - {a.drive.role}</p>
-                            <p>{a.drive.offertype}</p>
+                        <Card key={a.applicationId} className="shadow-none!">
+                            <p className="font-bold">{a.drive.company} - {a.drive.role}</p>
+                            <p>Offer: {a.drive.offertype}</p>
                             <p>STATUS: {a.status}</p>
                         </Card>
                     ))}
