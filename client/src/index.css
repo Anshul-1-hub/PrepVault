@@ -1,10 +1,16 @@
 @import "tailwindcss";
 
 @theme{
+    --font-sans: "DM Sans", sans-serif;
     --color-cream: #F0EFE0;
     --color-blue: #4688BD;
     --color-navy: #304B8E;
     --color-hovercream: #ebe9d7;
     --color-danger: #B42318;
     --color-success: #1A7F4B;   
+    --color-greyed: #9E9E9E;
+}
+
+body{
+    background-color: var(--color-cream);
 }

@@ -11,6 +11,7 @@ import DrivesPage from './pages/DrivesPage'
 import IndividualDrivePage from './pages/IndividualDrivePage'
 import NotFoundPage from './pages/NotFoundPage'
 import Navbar from './components/Navbar'
+import Container from './components/Container'
 
 function App() {
 
@@ -18,19 +19,21 @@ function App() {
     <>
       <BrowserRouter>
         <Navbar />
-        <Routes>
-          <Route path="/" element={<div>Landing</div>}/>
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/signup" element={<SignupPage />} />
-          <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path='/experiences' element={<ExperiencesPage />} />
-          <Route path="/experiences/:blogId" element={<IndividualExperiencePage />} />
-          <Route path='/questions' element={<QuestionPage />} />
-          <Route path='/resources' element={<ResourcesPage />} />
-          <Route path='/drives' element={<DrivesPage />}/>
-          <Route path='/drives/:driveId' element={<IndividualDrivePage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+        <Container>
+          <Routes>
+            <Route path="/" element={<div>Landing</div>}/>
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/signup" element={<SignupPage />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path='/experiences' element={<ExperiencesPage />} />
+            <Route path="/experiences/:blogId" element={<IndividualExperiencePage />} />
+            <Route path='/questions' element={<QuestionPage />} />
+            <Route path='/resources' element={<ResourcesPage />} />
+            <Route path='/drives' element={<DrivesPage />}/>
+            <Route path='/drives/:driveId' element={<IndividualDrivePage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Container>
       </BrowserRouter>
     </>
   )

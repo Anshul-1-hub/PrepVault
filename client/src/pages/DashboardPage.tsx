@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom"
 import { authClient } from "../lib/auth"
 import { useQuery } from "@tanstack/react-query"
 import { instance } from "../lib/api"
+import Card from "../components/Card"
 
 type Application = {
     applicationId: string,
@@ -65,37 +66,46 @@ export default function DashboardPage(){
 
     return(
         <>
-            <p><strong>Name:</strong>{session.user.name}</p>
-            <p><strong>Email:</strong>{session.user.email}</p>
-            <p><strong>Role:</strong>{session.user.role}</p>
+            <p className="mb-2 text-2xl font-bold">Profile:</p>
+            <Card className="!hover:cursor-default shadow-none!">
+                <p><strong>Name : </strong>{session.user.name}</p>
+                <p><strong>Email : </strong>{session.user.email}</p>
+                <p><strong>Role : </strong>{session.user.role}</p>
+            </Card>
+
+            <p className="mb-2 mt-10 text-2xl font-bold">My Applications:</p>
 
             {apps.length === 0 ? (
-                <p>No applications found.</p>
+                <p className="mt-6 text-greyed">No applications found.</p>
             ) : (
-                apps.map((a: Application) => (
-                    <div key={a.applicationId}>
-                        <p>{a.drive.company} - {a.drive.role}</p>
-                        <p>{a.drive.offertype}</p>
-                        <p>STATUS: {a.status}</p>
-                    </div>
-                ))
+                <div className="flex flex-col gap-6">
+                    {apps.map((a: Application) => (
+                        <Card key={a.applicationId}>
+                            <p>{a.drive.company} - {a.drive.role}</p>
+                            <p>{a.drive.offertype}</p>
+                            <p>STATUS: {a.status}</p>
+                        </Card>
+                    ))}
+                </div>
             )
             }
 
             {session.user.role === "SENIOR" && (
                 <>
-                <br />
+                <p className="mb-2 mt-10 text-2xl font-bold">My Blogs:</p>
                 {exps.length === 0 ? (
-                    <p>You haven't created any blogs yet!</p>
+                    <p className="mt-6 text-greyed">You haven't created any blogs yet!</p>
                 ) : (
-                    exps.map((exp: Experience) => (
-                        <div key={exp.blogId} onClick={() => navigate(`/experiences/${exp.blogId}`)} style={{cursor: "pointer"}}>
-                            <p>{exp.company} - {exp.role}</p>
-                            <p>{exp.status}</p>
-                            <p>{exp.content}</p>
-                            <p>-{new Date(exp.createdAt).toLocaleDateString()}</p>
-                        </div>
-                    ))
+                    <div className="flex flex-col gap-6">
+                    {exps.map((exp: Experience) => (
+                            <Card key={exp.blogId} onClick={() => navigate(`/experiences/${exp.blogId}`)} className="cursor-pointer">
+                                <p>{exp.company} - {exp.role}</p>
+                                <p>{exp.status}</p>
+                                <p>{exp.content}</p>
+                                <p>-{new Date(exp.createdAt).toLocaleDateString()}</p>
+                            </Card>
+                    ))}
+                    </div>
                 )}
                 </>
             )}
