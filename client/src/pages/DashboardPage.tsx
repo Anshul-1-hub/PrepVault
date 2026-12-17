@@ -44,7 +44,7 @@ export default function DashboardPage(){
     })
 
     if(isPending){
-        return <div>Loading...</div>
+        return <div className="text-center">Loading...</div>
     }
 
     if(!session){
@@ -53,15 +53,15 @@ export default function DashboardPage(){
     }
 
     if(isLoading || l2){
-        return <div>Loading...</div>
+        return <div className="text-center">Loading...</div>
     }
 
     if(isError){
-        return <p>{error.message}</p>
+        return <p className="text-center">{error.message}</p>
     }
 
     if(ie2){
-        return <p>{e.message}</p>
+        return <p className="text-center">{e.message}</p>
     }
 
     return(
