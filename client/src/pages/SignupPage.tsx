@@ -45,7 +45,7 @@ export default function SignupPage(){
                                 onChange={(e) => setName(e.target.value)}
                                 placeholder="Enter your name"
                                 required
-                                className="w-full border-2 rounded-lg p-2 mb-4 border-navy focus:ring-2 focus:ring-blue outline-none"
+                                className="w-full border-2 rounded-lg p-2 mb-4 border-navy focus:ring-1 focus:ring-blue outline-none"
                             />
                         </div>
                         <div>
@@ -55,7 +55,7 @@ export default function SignupPage(){
                                 onChange={(e) => setEmail(e.target.value)}
                                 placeholder="Enter your email"
                                 required
-                                className="w-full border-2 rounded-lg p-2 mb-4 border-navy focus:ring-2 focus:ring-blue outline-none"
+                                className="w-full border-2 rounded-lg p-2 mb-4 border-navy focus:ring-1 focus:ring-blue outline-none"
                             />
                         </div>
                         <div>
@@ -65,7 +65,7 @@ export default function SignupPage(){
                                 onChange={(e) => setPassword(e.target.value)}
                                 placeholder="Password"
                                 required
-                                className="w-full border-2 rounded-lg p-2 mb-4 border-navy focus:ring-2 focus:ring-blue outline-none"
+                                className="w-full border-2 rounded-lg p-2 mb-4 border-navy focus:ring-1 focus:ring-blue outline-none"
                             />
                         </div>
 

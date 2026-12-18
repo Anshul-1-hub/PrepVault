@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { instance } from "../lib/api";
 import { useNavigate } from "react-router-dom";
+import Card from "../components/Card";
+import { authClient } from "../lib/auth";
 
 type Experience = {
     blogId: string,
@@ -15,6 +17,7 @@ type Experience = {
 
 export default function ExperiencesPage(){
     const navigate = useNavigate()
+    const {data: session} = authClient.useSession()
     
     const {data: exps, isLoading, isError, error} = useQuery({
         queryKey: ["experiences"],
@@ -34,17 +37,24 @@ export default function ExperiencesPage(){
 
     return(
         <>
-            <p>Experiences</p>
+            <div className="flex justify-between items-end pb-4">
+                <p className="font-extrabold text-4xl underline ">Experiences</p> 
+                {session?.user.role === "SENIOR" && <button className="font-extrabold text-xl px-2 py-1 border rounded-lg bg-navy text-cream hover:cursor-pointer hover:text-white" onClick={() => navigate("/experiences/new")}>+ Create</button>}  
+            </div>
             {exps.length === 0 ? (
-                <p>No experiences added yet!</p>
+                <p className="text-center font-bold">No experiences added yet!</p>
             ) : (
-                exps.map((exp: Experience) => (
-                    <div key={exp.blogId} onClick={() => navigate(`/experiences/${exp.blogId}`)} style={{cursor: "pointer"}}>
-                        <p>{exp.company}, {exp.role} - {exp.status}</p>
-                        <p>{exp.content}</p>
-                        <p>-{exp.user.name}</p>
-                    </div>
-                ))
+                <div className="flex flex-col gap-4">
+                    {exps.map((exp: Experience) => (
+                        <Card key={exp.blogId} onClick={() => navigate(`/experiences/${exp.blogId}`)} className="cursor-pointer">
+                            <div>
+                                <p className="font-bold text-xl">{exp.company}, {exp.role} - <span className={exp.status === "ACCEPTED" ? "text-success" : exp.status === "REJECTED" ? "text-danger" : "text-gray-500"}>{exp.status}</span></p>
+                                <p>{exp.content}</p>
+                                <p className="text-sm text-right italic">-{exp.user.name}</p>
+                            </div>
+                        </Card>
+                    ))}
+                </div>
             )}
         </>
     )

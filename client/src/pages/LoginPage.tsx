@@ -44,7 +44,7 @@ export default function LoginPage(){
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 placeholder="Enter your email"
-                                className="w-full border-2 rounded-lg p-2 mb-4 border-navy focus:ring-2 focus:ring-blue outline-none"
+                                className="w-full border-2 rounded-lg p-2 mb-4 border-navy focus:ring-1 focus:ring-blue outline-none"
                                 required
                             />
                         </div>
@@ -56,7 +56,7 @@ export default function LoginPage(){
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 placeholder="Password"
-                                className="w-full border-2 rounded-lg p-2 mb-4 border-navy focus:ring-2 focus:ring-blue outline-none"
+                                className="w-full border-2 rounded-lg p-2 mb-4 border-navy focus:ring-1 focus:ring-blue outline-none"
                                 required
                             />
                         </div>
