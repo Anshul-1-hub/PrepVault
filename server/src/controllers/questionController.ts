@@ -7,7 +7,7 @@ export const createQuestion = async(req: Request, res: Response, next: NextFunct
         const result = createQuestionSchema.safeParse(req.body)
 
         if(!result.success){
-            res.status(400).send("Missing/invalid input.")
+            res.status(400).json({ message: "Missing/invalid input." })
             return
         }
 

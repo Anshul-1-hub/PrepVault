@@ -8,7 +8,9 @@
     --color-hovercream: #ebe9d7;
     --color-danger: #F44336;
     --color-success: #49D916;   
+    --color-moderate: #FF8A00;
     --color-greyed: #9E9E9E;
+    --color-link: #0000EE
 }
 
 body{

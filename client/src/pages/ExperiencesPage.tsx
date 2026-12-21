@@ -38,7 +38,7 @@ export default function ExperiencesPage(){
     return(
         <>
             <div className="flex justify-between items-end pb-4">
-                <p className="font-extrabold text-4xl underline ">Experiences</p> 
+                <p className="font-extrabold text-4xl underline">Experiences</p> 
                 {session?.user.role === "SENIOR" && <button className="font-extrabold text-xl px-2 py-1 border rounded-lg bg-navy text-cream hover:cursor-pointer hover:text-white" onClick={() => navigate("/experiences/new")}>+ Create</button>}  
             </div>
             {exps.length === 0 ? (
@@ -49,7 +49,7 @@ export default function ExperiencesPage(){
                         <Card key={exp.blogId} onClick={() => navigate(`/experiences/${exp.blogId}`)} className="cursor-pointer">
                             <div>
                                 <p className="font-bold text-xl">{exp.company}, {exp.role} - <span className={exp.status === "ACCEPTED" ? "text-success" : exp.status === "REJECTED" ? "text-danger" : "text-gray-500"}>{exp.status}</span></p>
-                                <p>{exp.content}</p>
+                                <p className="whitespace-pre-wrap">{exp.content}</p>
                                 <p className="text-sm text-right italic">-{exp.user.name}</p>
                             </div>
                         </Card>
