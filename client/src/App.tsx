@@ -13,6 +13,7 @@ import NotFoundPage from './pages/NotFoundPage'
 import CreateExperiencePage from './pages/CreateExperiencePage'
 import CreateQuestionPage from './pages/CreateQuestionPage'
 import CreateResourcePage from './pages/CreateResourcePage'
+import CreateDrivePage from './pages/CreateDrivePage'
 import Navbar from './components/Navbar'
 import Container from './components/Container'
 
@@ -37,6 +38,7 @@ function App() {
             <Route path='/resources/new' element={<CreateResourcePage />} />
             <Route path='/drives' element={<DrivesPage />}/>
             <Route path='/drives/:driveId' element={<IndividualDrivePage />} />
+            <Route path='/drives/new' element={<CreateDrivePage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Container>

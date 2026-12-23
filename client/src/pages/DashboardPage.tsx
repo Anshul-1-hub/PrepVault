@@ -73,22 +73,26 @@ export default function DashboardPage(){
                 <p><strong>Role : </strong>{session.user.role}</p>
             </Card>
 
-            <p className="mb-2 mt-10 text-3xl font-extrabold underline">My Applications:</p>
+            {session.user.role === "STUDENT" && (
+                <>
+                <p className="mb-2 mt-10 text-3xl font-extrabold underline">My Applications:</p>
 
-            {apps.length === 0 ? (
-                <p className="mt-6 text-greyed">No applications found.</p>
-            ) : (
-                <div className="flex flex-col gap-6">
-                    {apps.map((a: Application) => (
-                        <Card key={a.applicationId} className="shadow-none!">
-                            <p className="font-bold">{a.drive.company} - {a.drive.role}</p>
-                            <p>Offer: {a.drive.offertype}</p>
-                            <p>STATUS: {a.status}</p>
-                        </Card>
-                    ))}
-                </div>
-            )
-            }
+                {apps.length === 0 ? (
+                    <p className="mt-6 text-greyed">No applications found.</p>
+                ) : (
+                    <div className="flex flex-col gap-6">
+                        {apps.map((a: Application) => (
+                            <Card key={a.applicationId} className="shadow-none!">
+                                <p className="font-bold">{a.drive.company} - {a.drive.role}</p>
+                                <p>Offer: {a.drive.offertype}</p>
+                                <p>STATUS: {a.status}</p>
+                            </Card>
+                        ))}
+                    </div>
+                )
+                }
+                </>
+            )}
 
             {session.user.role === "SENIOR" && (
                 <>

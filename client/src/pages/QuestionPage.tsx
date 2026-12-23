@@ -51,7 +51,7 @@ export default function QuestionPage(){
                 {qs.map((q: Question) => (
                     <Card key={q.questionId} className="cursor-default hover:shadow-none">
                         <div>
-                            <p className="text-xl whitespace-pre-wrap">{q.question}</p>
+                            <p className="text-xl whitespace-pre-wrap pb-10">{q.question}</p>
                             <p className="text-sm"><span className="font-bold">Company:</span> {q.company}</p>
                             <p className="text-sm"><span className="font-bold">Role:</span> {q.role}</p>
                             <p className="text-sm"><span className="font-bold">Round:</span> {q.round}</p>

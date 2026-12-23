@@ -2,6 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { instance } from "../lib/api";
+import { authClient } from "../lib/auth";
 
 type IndDrive = {
     id: string,
@@ -21,6 +22,7 @@ export default function IndividualDrivePage(){
     const {driveId} = useParams()
     const queryClient = useQueryClient()
     const [message, setMessage] = useState("")
+    const {data: session} = authClient.useSession()
 
     const {data: drive, isLoading, isError, error} = useQuery<IndDrive>({
         queryKey: ["drive", driveId],
@@ -67,7 +69,7 @@ export default function IndividualDrivePage(){
             <p>Branches: {drive.branch.join(", ")}</p>
             <p>Location: {drive.location}</p>
 
-            <button onClick={handleApply} style={{cursor: "pointer"}}>Apply</button>
+            {session?.user.role === "STUDENT" && <button onClick={handleApply} style={{cursor: "pointer"}}>Apply</button>}
             <p>{message}</p>
         </>
     )

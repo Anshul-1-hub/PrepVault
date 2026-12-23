@@ -6,7 +6,7 @@ import { rateLimiter } from "../middleware/rateLimiter.js";
 
 const router = Router()
 
-router.post("/create/:driveId", requireAuth, rateLimiter(5, 60), createApplication)
+router.post("/create/:driveId", requireAuth, requireRole(["STUDENT"]), rateLimiter(5, 60), createApplication)
 router.get("/all", requireAuth, getMyApplications)
 router.patch("/:applicationId", requireAuth, requireRole(["ADMIN"]), updateStatus)
 router.delete("/:applicationId", requireAuth, deleteApplication)
