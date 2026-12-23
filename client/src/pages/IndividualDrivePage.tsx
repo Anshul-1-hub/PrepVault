@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { instance } from "../lib/api";
 import { authClient } from "../lib/auth";
+import Card from "../components/Card";
 
 type IndDrive = {
     id: string,
@@ -45,32 +46,43 @@ export default function IndividualDrivePage(){
     }
 
     if(isLoading){
-        return <p>Loading...</p>
+        return <p className="text-center mt-10 text-greyed">Loading...</p>
     }
 
     if(isError){
-        return <p>{error.message}</p>
+        return <p className="text-center mt-10 text-danger">{error.message}</p>
     }
 
     if(!drive){
-        return <p>Drive not found!</p>
+        return <p className="text-center mt-10 text-blue">Drive not found!</p>
     }
 
     return(
-        <>
-            <p>{drive.company}</p>
-            <p>{drive.role}</p>
-            <p>{drive.offertype}</p>
-            <p>{new Date(drive.dateStart).toLocaleDateString()}</p>
-            <p>{new Date(drive.dateEnd).toLocaleDateString()}</p>
-            {drive.criteria && <p>Criteria: {drive.criteria}</p>}
-            {drive.stipend && <p>Stipend: {drive.stipend}</p>}
-            {drive.salary && <p>Package: {drive.salary}</p>}
-            <p>Branches: {drive.branch.join(", ")}</p>
-            <p>Location: {drive.location}</p>
+    <Card className="shadow-none!">
+        <p className="text-2xl font-extrabold">{drive.company} - {drive.role}</p>
+        <p className="text-greyed mb-4">{drive.offertype}</p>
 
-            {session?.user.role === "STUDENT" && <button onClick={handleApply} style={{cursor: "pointer"}}>Apply</button>}
-            <p>{message}</p>
-        </>
-    )
+        <div className="flex flex-col gap-2">
+            <p><strong>Location: </strong>{drive.location}</p>
+            <p><strong>Branches: </strong>{drive.branch.join(", ")}</p>
+            <p><strong>Starts: </strong>{new Date(drive.dateStart).toLocaleDateString()}</p>
+            <p><strong>Ends: </strong>{new Date(drive.dateEnd).toLocaleDateString()}</p>
+            {drive.criteria && <p><strong>Criteria: </strong>{drive.criteria} CGPA</p>}
+            {drive.stipend && <p><strong>Stipend: </strong>₹{Number(drive.stipend).toLocaleString("en-IN")}</p>}
+            {drive.salary && <p><strong>Package: </strong>₹{Number(drive.salary).toLocaleString("en-IN")}</p>}
+        </div>
+
+        {session?.user.role === "STUDENT" && (
+            <button
+                onClick={handleApply}
+                className="mt-6 bg-navy rounded-sm px-4 py-2 font-bold text-cream hover:text-white hover:cursor-pointer active:bg-blue"
+            >
+                Apply
+            </button>
+        )}
+        {message && (
+            <p className={`mt-3 ${message === "Applied!" ? "text-success" : "text-danger"}`}>{message}</p>
+        )}
+    </Card>
+)
 }

@@ -2,6 +2,7 @@ import { useQueryClient, useQuery } from "@tanstack/react-query";
 import { instance } from "../lib/api";
 import { useParams } from "react-router-dom";
 import { useState } from "react";
+import Card from "../components/Card";
 
 // type Experience = {
 //     blogId: string,
@@ -68,27 +69,38 @@ export default function IndividualExperiencePage(){
 
     return(
         <>
-            <p>{exp.company}, {exp.role} - {exp.status}</p>
-            <p>{exp.content}</p>
+            <Card className="">
+                <p className="font-bold text-xl pb-2">{exp.company}, {exp.role} - <span className={exp.status === "ACCEPTED" ? "text-success" : exp.status === "REJECTED" ? "text-danger" : "text-gray-500"}>{exp.status}</span></p>
+                <p className="whitespace-pre-wrap">{exp.content}</p>
+            </Card>
 
-            <div>
+
+
+            <div className="p-4">
+                <label className="font-bold">Post a Comment</label>
+                <br />
                 <input type="text" 
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
                     placeholder="Add a comment..."
+                    className="w-full border-2 rounded-lg p-2 mb-4 border-navy focus:ring-1 focus:ring-blue outline-none mt-2"
                 />
-                <button onClick={handlePost}>Post</button>
+                <div className="flex justify-end">
+                    <button onClick={handlePost} className="bg-navy rounded-sm px-3 py-1 font-bold text-cream hover:text-white hover:cursor-pointer active:bg-blue">Post</button>
+                </div>
             </div>
 
             {comments.length === 0 ? (
-                <p>No comments yet!</p>
+                <p className="text-center text-greyed">No comments yet!</p>
             ): (
                 comments.map((c: Comment) => (
-                    <div key={c.commentId}>
-                        <p>{c.user.name}</p>
-                        <p>{c.content}</p>
-                        <p>{new Date(c.createdAt).toLocaleDateString()}</p>
-                    </div>
+                    <Card key={c.commentId} className="mb-4 hover:shadow-none">
+                        <div>
+                            <p className="font-bold">{c.user.name}</p>
+                            <p>{c.content}</p>
+                            <p className="text-right italic">-{new Date(c.createdAt).toLocaleDateString()}</p>
+                        </div>
+                    </Card>
                 ))
             )}
         </>

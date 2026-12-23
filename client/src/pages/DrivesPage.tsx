@@ -55,9 +55,9 @@ export default function DrivesPage(){
                                 <p><span className="font-bold">Role:</span> {dr.role}</p>
                                 <p><span className="font-bold">Registration Start : </span>{new Date(dr.dateStart).toLocaleDateString("en-IN")}</p>
                                 <p><span className="font-bold">Registration End : </span>{new Date(dr.dateEnd).toLocaleDateString("en-IN")}</p>
-                                {dr.criteria && <p><span className="font-bold">Criteria : </span>{dr.criteria}</p>}
-                                {dr.stipend && <p><span className="font-bold">Stipend: </span>{dr.stipend}</p>}
-                                {dr.salary && <p><span className="font-bold">Package: </span>{Number(dr.salary).toLocaleString("en-IN")}</p>}
+                                {dr.criteria && <p><span className="font-bold">Criteria : </span>{dr.criteria} CGPA</p>}
+                                {dr.stipend && <p><span className="font-bold">Stipend: </span>₹{dr.stipend}</p>}
+                                {dr.salary && <p><span className="font-bold">Package: </span>₹{Number(dr.salary).toLocaleString("en-IN")}</p>}
                             </div>
                         </Card>
                     ))}

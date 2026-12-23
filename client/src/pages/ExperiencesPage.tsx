@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { instance } from "../lib/api";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import Card from "../components/Card";
 import { authClient } from "../lib/auth";
 
@@ -48,7 +48,7 @@ export default function ExperiencesPage(){
                     {exps.map((exp: Experience) => (
                         <Card key={exp.blogId} onClick={() => navigate(`/experiences/${exp.blogId}`)} className="cursor-pointer">
                             <div>
-                                <p className="font-bold text-xl">{exp.company}, {exp.role} - <span className={exp.status === "ACCEPTED" ? "text-success" : exp.status === "REJECTED" ? "text-danger" : "text-gray-500"}>{exp.status}</span></p>
+                                <p className="font-bold text-xl pb-2">{exp.company}, {exp.role} - <span className={exp.status === "ACCEPTED" ? "text-success" : exp.status === "REJECTED" ? "text-danger" : "text-gray-500"}>{exp.status}</span></p>
                                 <p className="whitespace-pre-wrap">{exp.content}</p>
                                 <p className="text-sm text-right italic">-{exp.user.name}</p>
                             </div>

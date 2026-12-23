@@ -14,6 +14,7 @@ import CreateExperiencePage from './pages/CreateExperiencePage'
 import CreateQuestionPage from './pages/CreateQuestionPage'
 import CreateResourcePage from './pages/CreateResourcePage'
 import CreateDrivePage from './pages/CreateDrivePage'
+import LandingPage from './pages/LandingPage'
 import Navbar from './components/Navbar'
 import Container from './components/Container'
 
@@ -25,7 +26,7 @@ function App() {
         <Navbar />
         <Container>
           <Routes>
-            <Route path="/" element={<div>Landing</div>}/>
+            <Route path="/" element={<LandingPage />}/>
             <Route path="/login" element={<LoginPage />} />
             <Route path="/signup" element={<SignupPage />} />
             <Route path="/dashboard" element={<DashboardPage />} />
