@@ -66,7 +66,7 @@ export default function DashboardPage(){
 
     return(
         <>
-            <p className="mb-2 text-3xl font-extrabold underline">Profile</p>
+            <p className="mb-2 text-4xl font-extrabold underline">Profile</p>
             <Card className="!hover:cursor-default shadow-none!">
                 <p><strong>Name : </strong>{session.user.name}</p>
                 <p><strong>Email : </strong>{session.user.email}</p>
@@ -75,7 +75,7 @@ export default function DashboardPage(){
 
             {session.user.role === "STUDENT" && (
                 <>
-                <p className="mb-2 mt-10 text-3xl font-extrabold underline">My Applications:</p>
+                <p className="mb-2 mt-10 text-4xl font-extrabold underline">My Applications:</p>
 
                 {apps.length === 0 ? (
                     <p className="mt-6 text-greyed">No applications found.</p>

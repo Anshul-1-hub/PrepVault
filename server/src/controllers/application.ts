@@ -1,135 +1,78 @@
-import { ResourceWhereInput } from "../generated/prisma/models.js"
-import {prisma} from "../lib/prisma.js"
 import { Request, Response, NextFunction } from "express"
 import { updateStatusSchema } from "../validators/updateStatus.js"
+import * as applicationService from "../services/applicationService.js"
 
-export const createApplication = async(req: Request, res: Response, next: NextFunction):Promise<void> => {
-    try{
-        const {driveId} = req.params
+export const createApplication = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+        const application = await applicationService.createApplication(req.user!.id, req.params.driveId as string)
 
-        const alreadya = await prisma.studentDriveApplication.findUnique({
-            where: {
-                userId_driveId:{
-                    userId: req.user?.id,
-                    driveId: driveId as string
-                }
-            }
-        })
-
-        if(alreadya){
-            res.status(409).json({message: "You have already applied!"})
+        if (!application) {
+            res.status(409).json({ message: "You have already applied!" })
             return
         }
 
-        const a = await prisma.studentDriveApplication.create({
-            data:{
-                userId: req.user?.id,
-                driveId: driveId as string,
-                status: "APPLIED"
-            }
-        })
-
-        res.status(201).json(a)
+        res.status(201).json(application)
     }
-
-    catch(error){
+    catch (error) {
         next(error)
     }
 }
 
-export const getMyApplications = async(req: Request, res: Response, next: NextFunction):Promise<void> => {
-    try{
-        const results = await prisma.studentDriveApplication.findMany({
-            where:{
-                userId: req.user?.id
-            },
-
-            include:{
-                drive:{
-                    select:{
-                        company: true,
-                        offertype: true,
-                        role: true
-                    }
-                }
-            }
-        })
-
-        res.json(results)
+export const getMyApplications = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+        const results = await applicationService.getMyApplications(req.user!.id)
+        res.status(200).json(results)
     }
-    catch(error){
+    catch (error) {
         next(error)
     }
 }
 
-export const updateStatus = async (req: Request, res:Response, next: NextFunction):Promise<void> => {
-    try{
-        const {applicationId} = req.params
-
+export const updateStatus = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
         const result = updateStatusSchema.safeParse(req.body)
-        if(!result.success){
-            res.status(400).json({message: "Invalid status value."})
+        if (!result.success) {
+            res.status(400).json({ message: "Invalid status value." })
             return
         }
 
-        const {updStatus} = result.data
+        const updated = await applicationService.updateStatus(
+            req.params.applicationId as string,
+            result.data.updStatus
+        )
 
-        const check = await prisma.studentDriveApplication.findUnique({
-            where:{
-                applicationId: applicationId as string,
-            }
-        })
-
-        if(!check){
-            res.status(404).json({message: "Application does not exist!"})
+        if (!updated) {
+            res.status(404).json({ message: "Application does not exist!" })
             return
         }
 
-        await prisma.studentDriveApplication.update({
-            where: {
-                applicationId: applicationId as string
-            },
-            data:{
-                status: updStatus
-            }
-        })
-
-        res.status(200).json({message: "Status updated successfully!"})
+        res.status(200).json({ message: "Status updated successfully!" })
     }
-    catch(error){
+    catch (error) {
         next(error)
     }
 }
 
-export const deleteApplication = async (req: Request, res: Response, next: NextFunction):Promise<void> => {
-    try{
-        const {applicationId} = req.params
+export const deleteApplication = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+        const outcome = await applicationService.deleteApplication(
+            req.params.applicationId as string,
+            req.user!.id
+        )
 
-        const a = await prisma.studentDriveApplication.findUnique({
-            where:{
-                applicationId: applicationId as string
-            }
-        })
-
-        if(!a){
-            res.status(404).json({message: "Application not found!"})
+        if (outcome === "NOT_FOUND") {
+            res.status(404).json({ message: "Application not found!" })
             return
         }
 
-        if(a.userId !== req.user?.id){
-            res.status(403).json({message: "This application does not belong to you."})
+        if (outcome === "FORBIDDEN") {
+            res.status(403).json({ message: "This application does not belong to you." })
             return
         }
 
-        await prisma.studentDriveApplication.delete({
-            where:{
-                applicationId: applicationId as string
-            }
-        })
-
-        res.json({message: "Application deleted successfully!"})
+        res.status(200).json({ message: "Application deleted successfully!" })
     }
-    catch(error){
+    catch (error) {
         next(error)
     }
 }

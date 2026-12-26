@@ -1,94 +1,62 @@
-import {prisma} from "../lib/prisma.js";
-import { Request, Response, NextFunction } from "express";
-import { createCommentSchema } from "../validators/comment.js";
+import { Request, Response, NextFunction } from "express"
+import { createCommentSchema } from "../validators/comment.js"
+import * as commentService from "../services/commentService.js"
 
 export const createComment = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-    try{
+    try {
         const result = createCommentSchema.safeParse(req.body)
 
-        if(!result.success){
+        if (!result.success) {
             res.status(400).send("Missing/invalid input")
             return
         }
 
-        const {content} = result.data
-
-        const comment = await prisma.comment.create({
-            data:{
-                userId: req.user?.id,
-                blogId: req.params.blogId as string,
-                content,
-            }
-        })
+        const comment = await commentService.createComment(
+            req.user!.id,
+            req.params.blogId as string,
+            result.data.content
+        )
 
         res.status(201).json(comment)
     }
-
-    catch(error){
+    catch (error) {
         next(error)
     }
 }
 
-export const getComments = async(req: Request, res:Response, next: NextFunction): Promise<void> => {
-    try{
-        const result = await prisma.comment.findMany({
-            where:{
-                blogId: req.params?.blogId as string
-            },
-
-            select:{
-                createdAt: true,
-                user:{
-                    select:{
-                        name:true
-                    }
-                },
-                content:true
-            }
-        })
-
-        res.json(result)
+export const getComments = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+        const result = await commentService.getComments(req.params.blogId as string)
+        res.status(200).json(result)
     }
-
-    catch(error){
+    catch (error) {
         next(error)
     }
 }
 
-export const deleteComment = async(req:Request, res:Response, next:NextFunction): Promise<void> => {
-    try{
-        const {commentId} = req.params;
-        if(typeof commentId !== "string"){
-            res.status(400).json({message: "Invalid CommentId"})
-            return 
-        }
-
-        const comment = await prisma.comment.findUnique({
-            where:{
-                commentId: commentId as string,
-            }
-        })
-
-        if(!comment){
-            res.status(404).json({message: "Comment not found!"})
+export const deleteComment = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+        const { commentId } = req.params
+        if (typeof commentId !== "string") {
+            res.status(400).json({ message: "Invalid CommentId" })
             return
         }
 
-        if(req.user?.role !== "ADMIN" && comment.userId !== req.user?.id){
-            res.status(403).json({message: "You are not authorized to preform this action!"})
+        const outcome = await commentService.deleteComment(commentId, req.user!.id, req.user!.role)
+
+        if (outcome === "NOT_FOUND") {
+            res.status(404).json({ message: "Comment not found!" })
             return
         }
 
-        const result = await prisma.comment.delete({
-            where: {
-                commentId: commentId as string
-            }
-        })
+        if (outcome === "FORBIDDEN") {
+            res.status(403).json({ message: "You are not authorized to preform this action!" })
+            return
+        }
 
-        res.json({message: "Comment deleted successfully!"})
+        res.status(200).json({ message: "Comment deleted successfully!" })
     }
-
-    catch(error){
+    catch (error) {
         next(error)
     }
 }

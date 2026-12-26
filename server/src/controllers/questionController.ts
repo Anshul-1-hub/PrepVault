@@ -1,105 +1,62 @@
-import { prisma } from "../lib/prisma.js";
-import { Request, Response, NextFunction } from "express";
-import { createQuestionSchema } from "../validators/question.js";
+import { Request, Response, NextFunction } from "express"
+import { createQuestionSchema } from "../validators/question.js"
+import * as questionService from "../services/questionService.js"
 
-export const createQuestion = async(req: Request, res: Response, next: NextFunction):Promise<void> => {
-    try{
+export const createQuestion = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
         const result = createQuestionSchema.safeParse(req.body)
 
-        if(!result.success){
+        if (!result.success) {
             res.status(400).json({ message: "Missing/invalid input." })
             return
         }
 
-        const {company, role, difficulty, topic, question, round} = result.data
-
-        const makequestion = await prisma.question.create({
-            data:{
-                userId: req.user?.id,
-                company,
-                role,
-                difficulty,
-                topic,
-                question,
-                round
-            }
-        })
-
-        res.status(201).json(makequestion)
+        const question = await questionService.createQuestion(req.user!.id, result.data)
+        res.status(201).json(question)
     }
-
-    catch(error){
+    catch (error) {
         next(error)
     }
 }
 
-export const getQuestions = async(req: Request, res: Response, next: NextFunction):Promise<void> => {
-    try{
-        const result = await prisma.question.findMany({
-            where: {
-                ...(req.query.company && { company: req.query.company as string }),
-                ...(req.query.difficulty && { difficulty: req.query.difficulty as "EASY" | "MODERATE" | "HARD" }),
-                ...(req.query.topic && { topic: req.query.topic as string }),
-            },
-
-            select:{
-                user:{
-                    select:{
-                        name:true
-                    }
-                },
-                questionId: true,
-                company: true,
-                role: true,
-                difficulty: true,
-                topic: true,
-                question: true,
-                round: true
-            }
+export const getQuestions = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+        const result = await questionService.getQuestions({
+            company: req.query.company as string | undefined,
+            difficulty: req.query.difficulty as "EASY" | "MODERATE" | "HARD" | undefined,
+            topic: req.query.topic as string | undefined
         })
 
-        res.json(result)
+        res.status(200).json(result)
     }
-
-    catch(error){
+    catch (error) {
         next(error)
     }
 }
 
-export const deleteQuestion = async (req: Request, res:Response, next: NextFunction):Promise<void> => {
-    try{
-        const {questionId} = req.params
-        if(typeof questionId !== "string"){
-            res.status(400).json({message: "Invalid QuestionId"})
+export const deleteQuestion = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+        const { questionId } = req.params
+        if (typeof questionId !== "string") {
+            res.status(400).json({ message: "Invalid QuestionId" })
             return
         }
 
-        const q = await prisma.question.findUnique({
-            where:{
-                questionId: questionId,
-            }
-        })
+        const outcome = await questionService.deleteQuestion(questionId, req.user!.id, req.user!.role)
 
-        if(!q){
-            res.status(404).json({message: "Question not found!"})
+        if (outcome === "NOT_FOUND") {
+            res.status(404).json({ message: "Question not found!" })
             return
         }
 
-        if(req.user?.role !== "ADMIN" && q.userId !== req.user?.id){
-            res.status(403).json({message: "You are not authorized to perform this action!"})
-            return  
+        if (outcome === "FORBIDDEN") {
+            res.status(403).json({ message: "You are not authorized to perform this action!" })
+            return
         }
 
-        const result = await prisma.question.delete({
-            where:{
-                questionId: questionId
-            }
-        })
-
-        res.json({message: "Question deleted successfully!"})
+        res.status(200).json({ message: "Question deleted successfully!" })
     }
-
-    catch(error){
+    catch (error) {
         next(error)
     }
 }
